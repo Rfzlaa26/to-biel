@@ -1,0 +1,643 @@
+
+/* =========================================
+   01. CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+    --background: #f8f5f1;
+    --paper: #fffdfb;
+
+    --text: #51443e;
+    --text-light: #96847b;
+
+    --accent: #ad827e;
+    --accent-dark: #956965;
+    --accent-soft: #eadbd5;
+
+    --border: #eee3dc;
+
+    --shadow: rgba(82, 59, 51, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.8;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   02. DECORAÇÕES DO FUNDO
+========================================= */
+
+.background-decoration {
+    position: fixed;
+    z-index: 0;
+
+    color: var(--accent-soft);
+    opacity: 0.55;
+
+    font-family: 'Playfair Display', serif;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.decoration-one {
+    top: 12%;
+    left: 5%;
+    font-size: 38px;
+}
+
+.decoration-two {
+    top: 55%;
+    right: 5%;
+    font-size: 45px;
+}
+
+.decoration-three {
+    bottom: 8%;
+    left: 8%;
+    font-size: 30px;
+}
+
+
+/* =========================================
+   03. TELA INICIAL
+========================================= */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #fffdfb 0%,
+            #f8f1ed 65%,
+            #f1e7e1 100%
+        );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 55px 30px;
+
+    text-align: center;
+}
+
+.welcome-heart {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: var(--accent);
+    font-size: 46px;
+
+    animation: heartbeat 2.5s ease-in-out infinite;
+}
+
+.welcome-small {
+    margin-bottom: 18px;
+
+    color: var(--text-light);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.welcome-content h1 {
+    margin-bottom: 20px;
+
+    color: var(--text);
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 53px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.welcome-description {
+    max-width: 350px;
+
+    margin: 0 auto 35px;
+
+    color: var(--text-light);
+
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px 30px;
+
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+
+    background: transparent;
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.open-button span {
+    color: var(--accent);
+    font-size: 19px;
+
+    transition: color 0.3s ease;
+}
+
+.open-button:hover {
+    background: var(--accent);
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+.open-button:hover span {
+    color: white;
+}
+
+.welcome-footer {
+    display: block;
+
+    margin-top: 50px;
+
+    color: #b49e94;
+
+    font-family: 'Parisienne', cursive;
+    font-size: 25px;
+}
+
+
+/* =========================================
+   04. CONTEÚDO PRINCIPAL
+========================================= */
+
+.page-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 70px 35px 45px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.page-content.opened {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   05. INTRODUÇÃO
+========================================= */
+
+.intro {
+    padding: 35px 0 85px;
+
+    text-align: center;
+}
+
+.intro-symbol {
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.intro-subtitle {
+    margin-bottom: 18px;
+
+    color: var(--text-light);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.intro h2 {
+    color: var(--accent);
+
+    font-family: 'Parisienne', cursive;
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.intro-description {
+    margin-top: 15px;
+
+    color: var(--text-light);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   06. TÍTULOS DOS CAPÍTULOS
+========================================= */
+
+.chapter {
+    margin-bottom: 65px;
+}
+
+.chapter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-bottom: 40px;
+}
+
+.chapter-number {
+    color: var(--accent);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.chapter-heading h2 {
+    color: var(--text);
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 4vw, 28px);
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+.chapter-line {
+    width: 55px;
+    height: 1px;
+
+    background: var(--accent-soft);
+}
+
+
+/* =========================================
+   07. FOTOGRAFIAS
+========================================= */
+
+.photo-frame {
+    width: 100%;
+    max-width: 570px;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
+}
+
+.photo-inner {
+    width: 100%;
+
+    padding: 10px;
+
+    background: var(--paper);
+    border: 1px solid var(--border);
+
+    box-shadow: 0 12px 35px var(--shadow);
+}
+
+.photo-inner img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 600px;
+
+    object-fit: contain;
+
+    background: #f5eee9;
+}
+
+.photo-caption {
+    display: block;
+
+    margin-top: 15px;
+
+    color: var(--text-light);
+
+    font-family: 'Parisienne', cursive;
+    font-size: 24px;
+}
+
+
+/* =========================================
+   08. PRIMEIRA PARTE DA CARTA
+========================================= */
+
+.letter-card {
+    padding: 55px 60px;
+
+    background: var(--paper);
+    border: 1px solid var(--border);
+
+    box-shadow: 0 10px 35px var(--shadow);
+}
+
+.letter-card p,
+.final-card p {
+    margin-bottom: 25px;
+
+    color: var(--text);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 2.1;
+    text-align: justify;
+}
+
+.letter-card p:last-child,
+.final-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   09. DIVISOR ENTRE AS PARTES
+========================================= */
+
+.chapter-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    max-width: 350px;
+
+    margin: 85px auto;
+}
+
+.chapter-divider span {
+    color: var(--accent);
+    font-size: 19px;
+}
+
+.divider-line {
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--accent-soft);
+}
+
+
+/* =========================================
+   10. SEGUNDA PARTE
+========================================= */
+
+.second-chapter {
+    margin-bottom: 90px;
+}
+
+.final-card {
+    max-width: 750px;
+
+    margin: 0 auto;
+    padding: 50px 60px;
+
+    background: var(--paper);
+    border: 1px solid var(--border);
+
+    box-shadow: 0 10px 35px var(--shadow);
+}
+
+.final-heart {
+    display: block;
+
+    margin-top: 30px;
+
+    color: var(--accent);
+    font-size: 30px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   11. ENCERRAMENTO
+========================================= */
+
+.page-footer {
+    padding: 35px 0 50px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.page-footer span {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.page-footer p {
+    margin: 12px 0;
+
+    color: var(--accent);
+
+    font-family: 'Parisienne', cursive;
+    font-size: 34px;
+}
+
+
+/* =========================================
+   12. ANIMAÇÕES DE REVELAÇÃO
+========================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =========================================
+   13. RESPONSIVIDADE PARA CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .page-content {
+        padding: 35px 18px 30px;
+    }
+
+    .intro {
+        padding: 35px 0 65px;
+    }
+
+    .intro h2 {
+        font-size: 47px;
+    }
+
+    .intro-description {
+        font-size: 13px;
+    }
+
+    .chapter-heading {
+        gap: 10px;
+    }
+
+    .chapter-heading h2 {
+        font-size: 19px;
+    }
+
+    .chapter-line {
+        width: 23px;
+    }
+
+    .letter-card {
+        padding: 30px 23px;
+    }
+
+    .letter-card p,
+    .final-card p {
+        font-size: 15px;
+        line-height: 2;
+        text-align: left;
+    }
+
+    .final-card {
+        padding: 32px 23px;
+    }
+
+    .photo-inner {
+        padding: 7px;
+    }
+
+    .photo-inner img {
+        max-height: 480px;
+    }
+
+    .photo-caption {
+        font-size: 22px;
+    }
+
+    .chapter-divider {
+        margin: 60px auto;
+    }
+
+    .welcome-content {
+        padding: 35px 15px;
+    }
+
+    .welcome-content h1 {
+        font-size: 37px;
+    }
+
+    .welcome-footer {
+        margin-top: 40px;
+    }
+
+    .background-decoration {
+        opacity: 0.3;
+    }
+
+}
+
+
+/* =========================================
+   14. ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
